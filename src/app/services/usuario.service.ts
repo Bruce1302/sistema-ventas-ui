@@ -46,18 +46,11 @@ export class UsuarioService {
     this.http.delete(`${this.apiUrl}/${id}`).subscribe({
       next: () =>
       {
-        //Actualizamos la lista de usuarios inactivando el usuario con el id proporcionado
+        //eliminamos el usuario de la lista de usuarios
         this.usuarios.update(usuariosActuales =>
-          usuariosActuales.map(usuario => {
-            if (usuario.id === id) //buscamos al usuario y lo inactivamos
-              return { ...usuario, activo: false };
-
-            //si no es, lo devolvemos sin modificar
-            return usuario;
-          })
+          usuariosActuales.filter(usuario => usuario.id !== id)
         );
-        console.log('Usuario inactivado con éxito');
-
+        console.log('Usuario eliminado con exito');
       },
       error: (error) =>
       {

@@ -26,7 +26,6 @@ export class HomeComponent implements OnInit {
     if (usuario)
       this.nombreUsuario = usuario; //Enviamos el username al html
 
-
   }
 
   cerrarSesion()

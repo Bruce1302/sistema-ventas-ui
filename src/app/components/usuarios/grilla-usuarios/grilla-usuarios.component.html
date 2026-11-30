@@ -1,7 +1,7 @@
 <section class="contenedor-grillaUsuario">
   @for (usuario of usuarios(); track usuario.id)
   {
-    <article class="usuario-card" [ngClass]="{'inactivo': !usuario.activo}">
+    <article class="usuario-card" [ngClass]="{'inactivo': usuario.username === usuarioRegistrado}">
       <div class="contenedor-icono">
         <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -15,10 +15,12 @@
 
       <div class="card-texto">
         <h4 class="username">{{ usuario.username }}</h4>
-
-        <p class="estado" [ngClass]="{'inactivo': !usuario.activo}"> {{ usuario.activo ? 'Activo' : 'Inactivo'}}</p>
-
         <p class="rol">{{ usuario.rol }}</p>
+        @if (usuario.username === usuarioRegistrado)
+        {
+          <p class="estado">Activo</p>
+        }
+
       </div>
 
       <div class="contenedor-acciones">
@@ -34,48 +36,22 @@
           </svg>
         </button>
 
-        @if (usuario.activo)
+        @if (usuarioRegistrado != usuario.username)
         {
-          <button (click)="suspenderUsuario( usuario.id )" class="btn-desactivar" title="Quitar acceso a usuario">
+          <button (click)="suspenderUsuario( usuario.id )" class="btn-eliminar" title="Eliminar usuario">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-              <g id="SVGRepo_iconCarrier">
-                <circle cx="12" cy="6" r="4" stroke="currentColor" stroke-width="1.5"></circle>
-                <path d="M19.9502 16.0498L16.0502 19.9497" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-                <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.5"></circle>
-                <path d="M13 20.9595C12.6734 20.9862 12.3395 21 12 21C8.13401 21 5 19.2091 5 17C5 16.6547 5.07657 16.3196 5.22053 16M14.5 13.2626C13.7236 13.093 12.8808 13 12 13C10.9264 13 9.90926 13.1381 9 13.3849" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              <g id="SVGRepo_tracurrentColorerCarrier" stroke-linecurrentcap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_icurrentColoronCarrier">
+                <path d="M10 11V17" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
+                <path d="M14 11V17" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
+                <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
+                <path d="M6 7H12H18V18C18 19.6569 16.6569 21 15 21H9C7.34315 21 6 19.6569 6 18V7Z" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
+                <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
               </g>
             </svg>
           </button>
         }
-        @else
-        {
-          <button (click)="activarUsuario( usuario.id )" class="btn-activar" title="Dar acceso a usuario">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-              <g id="SVGRepo_iconCarrier">
-                <path d="M14 19.2857L15.8 21L20 17M4 21C4 17.134 7.13401 14 11 14C12.4872 14 13.8662 14.4638 15 15.2547M15 7C15 9.20914 13.2091 11 11 11C8.79086 11 7 9.20914 7 7C7 4.79086 8.79086 3 11 3C13.2091 3 15 4.79086 15 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"></path>
-              </g>
-            </svg>
-          </button>
-        }
-
-        <button (click)="destruirUsuario( usuario.id )" class="btn-eliminar" title="Eliminar usuario permanentemente">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-            <g id="SVGRepo_tracurrentColorerCarrier" stroke-linecurrentcap="round" stroke-linejoin="round"></g>
-            <g id="SVGRepo_icurrentColoronCarrier">
-              <path d="M10 11V17" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
-              <path d="M14 11V17" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
-              <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
-              <path d="M6 7H12H18V18C18 19.6569 16.6569 21 15 21H9C7.34315 21 6 19.6569 6 18V7Z" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
-              <path d="M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5V7H9V5Z" stroke="currentColor" stroke-width="2" stroke-linecurrentcap="round" stroke-linejoin="round"></path>
-            </g>
-          </svg>
-        </button>
       </div>
 
     </article>
