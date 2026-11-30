@@ -53,7 +53,7 @@
           </a>
         </li>
 
-        @if (rolUsuario() === 'ADMIN')
+        @if (rolUsuario() === 'ADMIN' || 'SUPER_ADMIN')
         {
           <li class="usuarios-opcion">
             <a routerLink="/usuarios" routerLinkActive="activo" title="Usuarios">

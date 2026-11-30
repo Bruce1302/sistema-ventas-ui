@@ -32,19 +32,9 @@ export class GrillaUsuariosComponent implements OnInit {
     this.usuarioService.usuarioSeleccionado.set(usuario);
   }
 
-  destruirUsuario(id: string)
-  {
-    this.usuarioService.destruirUsuario(id);
-  }
-
   suspenderUsuario(id: string)
   {
     this.usuarioService.suspenderUsuario(id);
-  }
-
-  activarUsuario(id:string)
-  {
-    this.usuarioService.activarUsuario(id);
   }
 
 
