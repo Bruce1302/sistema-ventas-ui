@@ -34,7 +34,7 @@
           </a>
         </li>
 
-        @if (rolUsuario() === 'ADMIN')
+        @if (rolUsuario() === 'ADMIN' || rolUsuario() === 'SUPER_ADMIN')
         {
           <li class="usuarios-opcion">
             <a routerLink="/usuarios" routerLinkActive="activo">
@@ -92,7 +92,7 @@
         </div>
         <div class="datos-usuario">
           <p class="nombre">{{ nombreUsuario }}</p>
-          <p class="rol">{{ rolUsuario() === 'ADMIN' ? 'Administrador' : 'Cajero' }}</p>
+          <p class="rol">{{ rolUsuario() === 'ADMIN' || 'SUPER_ADMIN' ? 'Administrador' : 'Cajero' }}</p>
         </div>
       </div>
 

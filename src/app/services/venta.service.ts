@@ -28,6 +28,8 @@ export interface VentaResponse
   cantidadProductosVendidos: number;
   fechaVenta: Date;
   tipoComprobante: string;
+  usuarioId: string;
+  usuarioUsername: string;
   serieNumero: string;
   externalId: string;
   estadoSunat: string;
