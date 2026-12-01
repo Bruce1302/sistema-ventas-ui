@@ -24,6 +24,7 @@ export class CarritoComponent {
     effect(() => {
       if (this.listaCarrito().length === 0) {
         this.seleccionarComprobante('NOTA_VENTA');
+        this.metodoPago.set('EFECTIVO');
         this.idempotencyKeyActual = null;
       }
     });
@@ -119,7 +120,7 @@ export class CarritoComponent {
     if (!this.idempotencyKeyActual)
       this.idempotencyKeyActual = crypto.randomUUID();
 
-    if (this.tipoComprobante() === 'BOLETA')
+    if (tipo === 'BOLETA')
     {
       if (this.total() >= 700 && doc.length < 8)
       {
@@ -154,7 +155,8 @@ export class CarritoComponent {
     //Creamos le venta request
     const ventaRequest: VentaRequest = {
       detalles: listaDetalles,
-      tipoComprobante: tipo
+      tipoComprobante: tipo,
+      metodoPago: this.metodoPago(),
     };
 
     if (tipo === 'BOLETA' && doc.length >= 8) //cuando se use carnet de extranjeria
@@ -184,6 +186,7 @@ export class CarritoComponent {
           this.carritoService.limpiarCarrito();
           this.procesandoVenta.set(false);
           this.seleccionarComprobante('NOTA_VENTA');
+          this.metodoPago.set('EFECTIVO');
           this.productoService.obtenerTopProductos();
           this.toastService.mostrar('¡Venta realizada con éxito.!', 'exito');
           this.idempotencyKeyActual = null;

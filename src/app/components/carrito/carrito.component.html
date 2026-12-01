@@ -117,8 +117,24 @@
         <span class="monto-total">S/ {{ total() | number:'1.2-2' }}</span>
       </div>
 
+      <p class="etiqueta">Método de Pago</p>
+      <div class="contenedor-pagos">
+        <button class="btn-yape" type="button" [class.activo]="metodoPago() === 'YAPE_PLIN'" (click)="metodoPago.set('YAPE_PLIN')">
+            Yape/Plin
+        </button>
+
+        <button class="btn-tarjeta" type="button" [class.activo]="metodoPago() === 'TARJETA'" (click)="metodoPago.set('TARJETA')">
+          Tarjeta
+        </button>
+
+        <button class="btn-efectivo" type="button" [class.activo]="metodoPago() === 'EFECTIVO'" (click)="metodoPago.set('EFECTIVO')">
+          Efectivo
+        </button>
+      </div>
+
       @if (tiendaActual()?.facturacionActiva)
       {
+        <p class="etiqueta">Tipo de Comprobante</p>
         <div class="contenedor-comprobantes">
           <button type="button" [class.activo]="tipoComprobante() === 'NOTA_VENTA'" (click)="seleccionarComprobante('NOTA_VENTA')">Ticket</button>
           <button type="button" [class.activo]="tipoComprobante() === 'BOLETA'" (click)="seleccionarComprobante('BOLETA')">Boleta</button>

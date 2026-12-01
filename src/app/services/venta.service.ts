@@ -14,6 +14,7 @@ export interface VentaRequest
 {
   detalles: DetallesVenta[];
   // el ? significa que es campo opcional
+  metodoPago?: 'EFECTIVO' | 'TARJETA' | 'YAPE_PLIN';
   tipoComprobante?: 'NOTA_VENTA' | 'BOLETA' | 'FACTURA';
   clienteTipoDoc?: string;
   clienteNumDoc?: string;
