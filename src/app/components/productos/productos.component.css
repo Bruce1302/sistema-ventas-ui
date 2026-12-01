@@ -161,6 +161,20 @@
   max-height: fit-content;
 }
 
+.producto-card.card-vacio
+{
+  grid-column: 1 / -1;     /* Abarca todo el ancho de las columnas disponibles */
+  justify-self: center;    /* Centra la tarjeta en el medio de ese ancho */
+  max-width: 300px;        /* Mantiene su tamaño compacto en vez de estirarse */
+  width: 100%;
+  text-align: center;
+}
+
+.producto-card.card-vacio p
+{
+  margin: 0;
+}
+
 .card-header
 {
   display: flex;
@@ -342,7 +356,6 @@
   text-align: center;
   font-size: 1rem;
   margin-bottom: 0;
-
 }
 
 .mensajeRegistrar span

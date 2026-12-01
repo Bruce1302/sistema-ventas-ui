@@ -5,6 +5,7 @@ import {CarritoService} from './carrito.service';
 import {PageResponse} from '../models/pagination.model';
 import { ToastService } from './toast.service';
 import { environment } from '../../environments/environment';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable(
   {
@@ -112,6 +113,33 @@ export class ProductoService {
         },
         error: (error) => console.error('Error al filtrar categorías:', error)
       });
+  }
+
+  filtrarProductos(filtros: {categorias?: string[]; nivelesStock?: string[]; stockMin?: number | null; stockMax?: number | null;}, page: number = 0)
+  {
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('size', '10');
+
+    if (filtros.categorias && filtros.categorias.length > 0)
+      params = params.set('categorias', filtros.categorias.join(','));
+
+    if (filtros.nivelesStock && filtros.nivelesStock.length > 0)
+      params = params.set('nivelesStock', filtros.nivelesStock.join(','));
+
+    if (filtros.stockMin !== null && filtros.stockMin !== undefined)
+      params = params.set('stockMin', filtros.stockMin.toString());
+
+    if (filtros.stockMax !== null && filtros.stockMax !== undefined)
+      params = params.set('stockMax', filtros.stockMax.toString());
+
+    this.http.get<PageResponse<Producto>>(`${this.apiUrl}/filtrar`, { params }).subscribe({
+      next: (respuesta) => {
+        this.productosPaginados.set(respuesta);
+        this.paginaActual.set(page);
+      },
+      error: (error) => console.error('Error al filtrar productos:', error)
+    });
   }
 
 }

@@ -39,7 +39,7 @@
 
   <div class="menu-flotante">
     <div class="menu-header">
-      <h4>Filtrar por Categoría</h4>
+      <h4>Selecciona los filtros</h4>
       <button class="btn-cerrar" (click)="toggleFiltros()">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -52,13 +52,70 @@
     </div>
 
     <div class="menu-body">
-      @for (categoria of listaCategorias(); track categoria.id)
-      {
+      <div class="contenedor-filtro categorias">
+        <h3>Categorias</h3>
+        @for (categoria of listaCategorias(); track categoria.id)
+        {
+          <label class="checkbox-item">
+            <input type="checkbox" [value]="categoria.id" (change)="onCheckboxChange($event)" [checked]="estaSeleccionada(categoria.id)">
+            <span>{{ categoria.nombre }}</span>
+          </label>
+        }
+      </div>
+
+      <div class="contenedor-filtro stock">
+        <h3>Nivel de Stock</h3>
         <label class="checkbox-item">
-          <input type="checkbox" [value]="categoria.id" (change)="onCheckboxChange($event)" [checked]="estaSeleccionada(categoria.id)">
-          <span>{{ categoria.nombre }}</span>
+          <input
+            type="checkbox"
+            value="BAJO"
+            (change)="onStockCheckboxChange($event)"
+            [checked]="estaNivelStockSeleccionado('BAJO')">
+          <span>Bajo (≤ 15)</span>
         </label>
-      }
+
+        <label class="checkbox-item">
+          <input
+            type="checkbox"
+            value="MEDIO"
+            (change)="onStockCheckboxChange($event)"
+            [checked]="estaNivelStockSeleccionado('MEDIO')">
+          <span>Medio (16 - 29)</span>
+        </label>
+
+        <label class="checkbox-item">
+          <input
+            type="checkbox"
+            value="ALTO"
+            (change)="onStockCheckboxChange($event)"
+            [checked]="estaNivelStockSeleccionado('ALTO')">
+          <span>Alto (≥ 30)</span>
+        </label>
+
+        <div class="rango-stock-inputs">
+          <div class="input-stock-grupo">
+            <label for="stockMayorA">Mayor o igual a</label>
+            <input
+              id="stockMayorA"
+              type="number"
+              min="0"
+              placeholder="Ej. 10"
+              [(ngModel)]="stockMayorA"
+              (input)="onRangoStockChange()">
+          </div>
+
+          <div class="input-stock-grupo">
+            <label for="stockMenorA">Menor o igual a</label>
+            <input
+              id="stockMenorA"
+              type="number"
+              min="0"
+              placeholder="Ej. 50"
+              [(ngModel)]="stockMenorA"
+              (input)="onRangoStockChange()">
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="menu-footer">

@@ -127,12 +127,10 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  min-width: 300px;
-  max-width: 520px;
   background-color: #ffffff;
   border-radius: 20px;
   box-shadow: 0 0 20px #d6e3ff;
-  padding: 25px 20px;
+  padding: 25px;
   z-index: 1000;
 }
 
@@ -140,6 +138,7 @@
 {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
   border-bottom: 1px solid #f1f5f9;
   padding-bottom: 12px;
@@ -149,9 +148,12 @@
 .menu-header h4
 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: #1e293b;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background-color: #e8ffdc;
 }
 
 .btn-cerrar
@@ -182,12 +184,35 @@
 .menu-body
 {
   display: flex;
+  align-items: flex-start;
+  padding: 10px;
+  justify-content: center;
+  gap: 25px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.contenedor-filtro
+{
+
+  display: flex;
   flex-direction: column;
   gap: 14px;
   max-height: 300px;
   overflow-y: auto;
   margin-bottom: 20px;
+  padding: 10px 15px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #d6e3ff;
 }
+
+.contenedor-filtro h3
+{
+  font-size: .9rem;
+  font-weight: 600;
+  color: #2e3d56;
+}
+
 
 .checkbox-item
 {
@@ -210,13 +235,15 @@
 .menu-footer
 {
   display: flex;
-  justify-content: space-around;
+  justify-content: end;
+  gap: 20px;
   align-items: center;
 }
 
 .btn-aplicar
 {
-  width: 50%;
+  width: 20%;
+  max-width: 50%;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: .8rem;
@@ -233,7 +260,7 @@
 .btn-limpiarFiltros
 {
   background: white;
-  border: 1px solid #faa6a6;
+  border: 2px dashed #faa6a6;
   cursor: pointer;
   padding: 5px;
   border-radius: 8px;
@@ -247,6 +274,7 @@
 {
   box-shadow: 0 0 4px #ec6666;
   background: #fef2f2;
+  border-style: solid;
 }
 
 .btn-limpiarFiltros svg
