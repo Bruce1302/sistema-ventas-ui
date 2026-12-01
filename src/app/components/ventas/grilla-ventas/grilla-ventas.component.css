@@ -25,6 +25,10 @@
   --color-claro: #eaecee;
 }
 
+.efectivo{ --color-fuerte: #238f28; --color-claro: #e4fde6}
+.tarjeta{ --color-fuerte: #d06511; --color-claro: #fff3eb}
+.yape-plin{ --color-fuerte: #742284; --color-claro: #faeefd}
+
 .ticket { --color-fuerte: #b45309; --color-claro: #fde9d8;}
 .factura { --color-fuerte: #115e59; --color-claro: #dbfaf3;}
 .boleta { --color-fuerte: #6d28d9; --color-claro: #ede9fe;}
@@ -100,7 +104,7 @@
 {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: start;
   gap: 5px;
 }
 
@@ -171,6 +175,11 @@
   color: var(--color-fuerte);
 }
 
+.contenedor-cajero-prods
+{
+  display: flex;
+}
+
 .venta-resumen
 {
   display: flex;
@@ -198,6 +207,24 @@
   background-color: var(--color-claro);
 }
 
+.contenedor-metodoPago
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenedor-metodoPago p
+{
+  font-size: .85rem;
+  font-weight: 600;
+  display: block;
+  box-shadow: 0 0 5px #e9e4fc;
+  padding: 5px 8px;
+  border-radius: 10px;
+  color: var(--color-fuerte);
+  background-color: var(--color-claro);
+}
 
 .texto-resumen
 {
@@ -219,7 +246,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 5px;
   color: #1e293b;
 
   padding: 5px 10px;
