@@ -62,6 +62,8 @@ export class CarritoComponent {
 
   procesandoVenta = signal<boolean>(false);
 
+  metodoPago = signal<'EFECTIVO' | 'YAPE_PLIN' | 'TARJETA'>('EFECTIVO')
+
   private idempotencyKeyActual: string | null = null;
 
   formularioValido = computed(() => {

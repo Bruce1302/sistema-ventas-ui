@@ -30,6 +30,7 @@ export interface VentaResponse
   tipoComprobante: string;
   usuarioId: string;
   usuarioUsername: string;
+  metodoPago: string;
   serieNumero: string;
   externalId: string;
   estadoSunat: string;
