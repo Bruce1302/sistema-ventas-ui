@@ -5,11 +5,13 @@ import {Producto} from '../../productos/productos.component';
 import {ProductoService} from '../../../services/producto.service';
 import {PageResponse} from '../../../models/pagination.model';
 import { CategoriaService } from '../../../services/categoria.service';
+import { NgClass } from '@angular/common';
 
 @Component({
   imports: [
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    NgClass
   ],
   selector: 'app-barra-buscar',
   styleUrl: './barra-buscar.component.css',
@@ -28,6 +30,8 @@ export class BarraBuscarComponent implements OnInit {
   nivelesStockSeleccionados: string[] = [];
   stockMayorA: number | null = null;
   stockMenorA: number | null = null;
+
+  filtrosActivos = this.productoService.filtrosActivos;
 
   //productosPaginados = this.productoService.productosPaginados;
 
