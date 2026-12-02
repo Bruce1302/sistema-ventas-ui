@@ -94,23 +94,23 @@
 
         <div class="rango-stock-inputs">
           <div class="input-stock-grupo">
-            <label for="stockMayorA">Mayor o igual a</label>
+            <label for="stockMayorA">Mayor a</label>
             <input
               id="stockMayorA"
               type="number"
               min="0"
-              placeholder="Ej. 10"
+              placeholder="Ej. 5"
               [(ngModel)]="stockMayorA"
               (input)="onRangoStockChange()">
           </div>
 
           <div class="input-stock-grupo">
-            <label for="stockMenorA">Menor o igual a</label>
+            <label for="stockMenorA">Menor a</label>
             <input
               id="stockMenorA"
               type="number"
               min="0"
-              placeholder="Ej. 50"
+              placeholder="Ej. 10"
               [(ngModel)]="stockMenorA"
               (input)="onRangoStockChange()">
           </div>
