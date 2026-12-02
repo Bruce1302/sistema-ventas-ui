@@ -29,7 +29,7 @@ export class GrillaProductosComponent implements OnInit {
 
   listaCategorias = this.categoriaService.categorias;
 
-  paginaActual = signal(0);
+  paginaActual = this.productoService.paginaActual;
 
   productosPaginados = this.productoService.productosPaginados;
 
@@ -47,10 +47,11 @@ export class GrillaProductosComponent implements OnInit {
   }
 
   cambiarPagina(nuevaPagina: number) {
-    this.paginaActual.set(nuevaPagina);
+    //this.paginaActual.set(nuevaPagina);
 
     //le pasamos el bloque de ventas que necesitamos
-    this.productoService.obtenerProductosPaginados(nuevaPagina);
+    //this.productoService.obtenerProductosPaginados(nuevaPagina);
+    this.productoService.cargarPagina(nuevaPagina);
   }
 
   eliminarProducto(producto: Producto)
@@ -107,7 +108,8 @@ export class GrillaProductosComponent implements OnInit {
     this.productoService.actualizarProducto(datosEditados, id).subscribe({
       next: () => {
         this.cancelarEdicion(id);
-        this.productoService.obtenerProductosPaginados(this.paginaActual());
+        this.productoService.cargarPagina();
+        //this.productoService.obtenerProductosPaginados(this.paginaActual());
         this.toastService.mostrar('Producto actualizado exitosamente', 'exito');
         this.guardando.set(false);
 
@@ -120,5 +122,6 @@ export class GrillaProductosComponent implements OnInit {
       }
     });
   }
+
 }
 

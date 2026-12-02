@@ -7,6 +7,14 @@ import { ToastService } from './toast.service';
 import { environment } from '../../environments/environment';
 import { HttpParams } from '@angular/common/http';
 
+export interface FiltrosProducto
+{
+  categorias?: string[];
+  nivelesStock?: string[];
+  stockMin?: number | null;
+  stockMax?: number | null;
+}
+
 @Injectable(
   {
     providedIn: 'root' // servicio disponible para toda la aplicación
@@ -22,6 +30,7 @@ export class ProductoService {
   //almacenara el estado de la barra de busqueda, si contiene algo o si tiene algun texto
   terminoBusqueda = signal<string>('');
 
+  filtrosActivos = signal<FiltrosProducto | null>(null);
 
   //Direccion del API
   private apiUrl = `${environment.apiUrl}/productos`;
@@ -50,9 +59,12 @@ export class ProductoService {
 
   obtenerProductosPaginados(page: number)
   {
+    this.filtrosActivos.set(null);
+
     this.http.get<PageResponse<Producto>>(`${this.apiUrl}?page=${page}&size=10`).subscribe({
       next: (response: PageResponse<Producto>) => {
         this.productosPaginados.set(response);
+        this.paginaActual.set(page);
         console.log(`Productos de la página ${page} cargados con éxito`);
       },
       error: (error) => {
@@ -66,7 +78,8 @@ export class ProductoService {
     this.http.delete(`${this.apiUrl}/${id}`).subscribe({
       next: () => {
         console.log('Producto eliminado con éxito');
-        this.obtenerProductosPaginados(this.paginaActual());
+        this.cargarPagina();
+        //this.obtenerProductosPaginados(this.paginaActual());
         this.toastService.mostrar('Producto eliminado exitosamente', 'exito');
       },
       error: (error) => {
@@ -115,8 +128,10 @@ export class ProductoService {
       });
   }
 
-  filtrarProductos(filtros: {categorias?: string[]; nivelesStock?: string[]; stockMin?: number | null; stockMax?: number | null;}, page: number = 0)
+  filtrarProductos(filtros: FiltrosProducto, page: number = 0)
   {
+    this.filtrosActivos.set(filtros);
+
     let params = new HttpParams()
       .set('page', page.toString())
       .set('size', '10');
@@ -140,6 +155,17 @@ export class ProductoService {
       },
       error: (error) => console.error('Error al filtrar productos:', error)
     });
+  }
+
+  cargarPagina(page: number = this.paginaActual())
+  {
+    const filtros = this.filtrosActivos();
+
+    if (filtros) //Cuando hay filtros activos
+      this.filtrarProductos(filtros, page);
+    else
+      this.obtenerProductosPaginados(page);
+
   }
 
 }
