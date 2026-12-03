@@ -29,8 +29,7 @@
   <span>Filtros</span>
 </button>
 
-<div class="contenedor-filtros">
-
+<!--div class="contenedor-btn-filtros"-->
   @if (menuAbierto)
   {
     <div class="overlay-cristal" (click)="toggleFiltros()"></div>
@@ -50,7 +49,7 @@
       </div>
 
       <div class="menu-body">
-        <div class="contenedor-filtro">
+        <div class="contenedor-filtro periodo">
           <h3>Periodo</h3>
           <div class="opciones-fecha">
             <button type="button" [class.seleccionado]="rangoFecha === 'hoy'" (click)="seleccionarFecha('hoy')">Hoy</button>
@@ -58,9 +57,20 @@
             <button type="button" [class.seleccionado]="rangoFecha === 'semana'" (click)="seleccionarFecha('semana')">Últimos 7 días</button>
             <button type="button" [class.seleccionado]="rangoFecha === 'mes'" (click)="seleccionarFecha('mes')">Últimos 30 días</button>
           </div>
+
+          <div class="fecha-exacta-box">
+            <label for="fechaExacta">O una fecha exacta:</label>
+            <input
+              id="fechaExacta"
+              type="date"
+              class="input-fecha"
+              [max]="fechaMaxima"
+              [value]="fechaExacta"
+              (change)="onFechaExactaChange($event)">
+          </div>
         </div>
 
-        <div class="contenedor-filtro">
+        <div class="contenedor-filtro comprobante">
           <h3>Tipo de Comprobante</h3>
           @for (opcion of opcionesComprobante; track opcion.valor) {
             <label class="checkbox-item">
@@ -74,7 +84,7 @@
           }
         </div>
 
-        <div class="contenedor-filtro">
+        <div class="contenedor-filtro usuarios">
           <h3>Cajero / Usuario</h3>
           @for (usuario of listaUsuarios(); track usuario.id) {
             <label class="checkbox-item">
@@ -87,8 +97,8 @@
           }
         </div>
 
-        <div class="contenedor-filtro">
-          <h4>Método de Pago</h4>
+        <div class="contenedor-filtro metodoPago">
+          <h3>Método de Pago</h3>
           @for (pago of opcionesMetodoPago; track pago.valor) {
             <label class="checkbox-item">
               <input
@@ -152,4 +162,4 @@
     </select>
 
   </div-->
-</div>
+<!--/div-->

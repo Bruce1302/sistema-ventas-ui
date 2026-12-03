@@ -163,6 +163,102 @@
   background-color: #e8ffdc;
 }
 
+.menu-body
+{
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  /*grid-template-rows: 1fr 1fr 1fr;*/
+  grid-template-areas: "periodo usuarios"
+                       "comprobante usuarios"
+                       "metodoPago usuarios";
+  gap: 20px;
+}
+
+.contenedor-filtro.periodo{grid-area: periodo;}
+.contenedor-filtro.comprobante{grid-area: comprobante;}
+.contenedor-filtro.usuarios{grid-area: usuarios;}
+.contenedor-filtro.metodoPago{grid-area: metodoPago;}
+
+.contenedor-filtro
+{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 300px;
+  overflow-y: auto;
+  /*margin-bottom: 20px;*/
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #d6e3ff;
+}
+
+.contenedor-filtro h3
+{
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.contenedor-filtro.periodo .opciones-fecha
+{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 10px;
+}
+
+.contenedor-filtro.periodo button
+{
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px dashed #0a6ad2;
+  background-color: white;
+  color: #0a6ad2;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.contenedor-filtro.periodo button:hover
+{
+  background-color: #f1f7fd;
+  box-shadow: 0 0 5px #0a6ad2;
+}
+
+.contenedor-filtro.periodo button.seleccionado
+{
+  background-color: #0a6ad2;
+  color: white;
+}
+
+.contenedor-filtro.periodo .fecha-exacta-box
+{
+  font-size: .85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 5px;
+}
+
+.contenedor-filtro.periodo .fecha-exacta-box input
+{
+  font-size: .85rem;
+  max-width: 150px;
+  cursor: pointer;
+  padding: 3px 10px;
+  border-radius: 5px;
+  border: 0px solid #0d1117;
+  box-shadow: 0 0 3px #42679f;
+  transition: all 0.2s ease-in-out;
+  color: #043b8a;
+}
+
+.contenedor-filtro.periodo .fecha-exacta-box input:focus
+{
+  outline: none;
+  box-shadow: 0 0 5px #0d6efd;
+}
+
 .btn-cerrar
 {
   display: flex;

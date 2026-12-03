@@ -25,6 +25,9 @@ export class GrillaHeaderComponent {
   menuAbierto = false;
 
   rangoFecha: string = ''; // '', 'hoy', 'ayer', 'semana', 'mes'
+  fechaExacta: string = '';    // 'YYYY-MM-DD' del <input type="date">
+  fechaMaxima: string = '';    // Bloquea días futuros en el calendario
+
   comprobantesSeleccionados: string[] = [];
   usuariosSeleccionados: string[] = [];
 
@@ -44,6 +47,10 @@ export class GrillaHeaderComponent {
 
   ngOnInit() {
     this.usuarioService.obtenerUsuarios()
+
+    const hoy = new Date();
+    const offset = hoy.getTimezoneOffset() * 60000;
+    this.fechaMaxima = new Date(hoy.getTime() - offset).toISOString().split('T')[0];
   }
 
   toggleFiltros() {this.menuAbierto = !this.menuAbierto;}
@@ -52,6 +59,18 @@ export class GrillaHeaderComponent {
   {
     // Si vuelve a hacer clic en el mismo botón, lo desmarca
     this.rangoFecha = this.rangoFecha === rango ? '' : rango;
+
+    if (this.rangoFecha)
+      this.fechaExacta = '';
+  }
+
+  onFechaExactaChange(event: Event)
+  {
+    const valor = (event.target as HTMLInputElement).value;
+    this.fechaExacta = valor;
+    if (valor)
+      this.rangoFecha = '';
+
   }
 
   onComprobanteChange(event: Event)
@@ -99,23 +118,29 @@ export class GrillaHeaderComponent {
 
   aplicarFiltros()
   {
-    // Si se marca los 3 comprobantes o todos los usuarios, no hace falta mandar ese filtro
     const tiposFiltro = this.comprobantesSeleccionados.length === 3 ? [] : this.comprobantesSeleccionados;
-
     const pagosFiltro = this.metodosPagoSeleccionados.length === 3 ? [] : this.metodosPagoSeleccionados;
+    const usuariosFiltro =
+      this.listaUsuarios().length > 0 && this.usuariosSeleccionados.length === this.listaUsuarios().length
+        ? []
+        : this.usuariosSeleccionados;
 
-    const usuariosFiltro = this.listaUsuarios().length > 0 && this.usuariosSeleccionados.length === this.listaUsuarios().length ? [] : this.usuariosSeleccionados;
+    const tieneFiltroFecha = Boolean(this.rangoFecha || this.fechaExacta);
 
-    const sinFiltros = !this.rangoFecha &&tiposFiltro.length === 0 && pagosFiltro.length === 0 && usuariosFiltro.length === 0;
+    const sinFiltros =
+      !tieneFiltroFecha &&
+      tiposFiltro.length === 0 &&
+      pagosFiltro.length === 0 &&
+      usuariosFiltro.length === 0;
 
     if (sinFiltros)
       this.ventaService.obtenerVentas(0);
     else
     {
-      const { fechaInicio, fechaFin } = this.calcularFechas(this.rangoFecha);
+      const { fechaInicio, fechaFin } = this.calcularFechas();
 
       this.ventaService.filtrarVentas({
-        rangoFecha: this.rangoFecha,
+        rangoFecha: this.rangoFecha || this.fechaExacta,
         fechaInicio,
         fechaFin,
         tiposComprobante: tiposFiltro,
@@ -130,6 +155,7 @@ export class GrillaHeaderComponent {
   limpiarFiltros()
   {
     this.rangoFecha = '';
+    this.fechaExacta = '';
     this.comprobantesSeleccionados = [];
     this.metodosPagoSeleccionados = [];
     this.usuariosSeleccionados = [];
@@ -138,16 +164,26 @@ export class GrillaHeaderComponent {
     this.menuAbierto = false;
   }
 
-  private calcularFechas(rango: string): { fechaInicio: Date | null; fechaFin: Date | null }
+  private calcularFechas(): { fechaInicio: Date | null; fechaFin: Date | null }
   {
-    if (!rango) return { fechaInicio: null, fechaFin: null };
+    //  Eligió una fecha exacta en el calendario (00:00:00 a 23:59:59 de ese día)
+    if (this.fechaExacta)
+    {
+      return {
+        fechaInicio: new Date(`${this.fechaExacta}T00:00:00`),
+        fechaFin: new Date(`${this.fechaExacta}T23:59:59.999`)
+      };
+    }
+
+    //Eligió un botón rápido
+    if (!this.rangoFecha) return { fechaInicio: null, fechaFin: null };
 
     const hoy = new Date();
     const fechaInicio = new Date();
     const fechaFin = new Date();
     fechaFin.setHours(23, 59, 59, 999);
 
-    switch (rango) {
+    switch (this.rangoFecha) {
       case 'hoy':
         fechaInicio.setHours(0, 0, 0, 0);
         break;
