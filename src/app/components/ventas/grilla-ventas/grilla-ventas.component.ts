@@ -59,8 +59,7 @@ export class GrillaVentasComponent implements OnInit{
   {
     this.paginaActual.set(nuevaPagina);
 
-    //le pasamos el bloque de ventas que necesitamos
-    this.ventaService.obtenerVentas(nuevaPagina);
+    this.ventaService.cargarPagina(nuevaPagina);
 
   }
 
@@ -103,7 +102,7 @@ export class GrillaVentasComponent implements OnInit{
     this.ventaService.imprimirTicketInterno(venta);
   }
 
-  eliminarVenta(id: string)
+  /*eliminarVenta(id: string)
   {
     this.ventaService.eliminarVenta(id).subscribe({
       next: () =>
@@ -116,7 +115,7 @@ export class GrillaVentasComponent implements OnInit{
         console.log('Error al eliminar la venta');
       }
     })
-  }
+  }*/
 
   reenviarVenta(id: string)
   {
@@ -135,7 +134,8 @@ export class GrillaVentasComponent implements OnInit{
         else
           this.toastService.mostrar('SUNAT aún no responde. Sigue en estado Pendiente.', 'info');
 
-        this.cambiarPagina(this.paginaActual());
+        //this.cambiarPagina(this.paginaActual());
+        this.ventaService.cargarPagina();
         this.reenviando.set(null);
       },
       error: (error) =>

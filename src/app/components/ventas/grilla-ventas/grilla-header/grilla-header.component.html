@@ -16,8 +16,114 @@
   </div>
 </div>
 
+<button class="btn-filtros" type="button" (click)="toggleFiltros()" [ngClass]="{'activado' : this.filtrosActivos()}">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="SVGRepo_iconCarrier">
+      <path
+        d="M3 4.6C3 4.03995 3 3.75992 3.10899 3.54601C3.20487 3.35785 3.35785 3.20487 3.54601 3.10899C3.75992 3 4.03995 3 4.6 3H19.4C19.9601 3 20.2401 3 20.454 3.10899C20.6422 3.20487 20.7951 3.35785 20.891 3.54601C21 3.75992 21 4.03995 21 4.6V6.33726C21 6.58185 21 6.70414 20.9724 6.81923C20.9479 6.92127 20.9075 7.01881 20.8526 7.10828C20.7908 7.2092 20.7043 7.29568 20.5314 7.46863L14.4686 13.5314C14.2957 13.7043 14.2092 13.7908 14.1474 13.8917C14.0925 13.9812 14.0521 14.0787 14.0276 14.1808C14 14.2959 14 14.4182 14 14.6627V17L10 21V14.6627C10 14.4182 10 14.2959 9.97237 14.1808C9.94787 14.0787 9.90747 13.9812 9.85264 13.8917C9.7908 13.7908 9.70432 13.7043 9.53137 13.5314L3.46863 7.46863C3.29568 7.29568 3.2092 7.2092 3.14736 7.10828C3.09253 7.01881 3.05213 6.92127 3.02763 6.81923C3 6.70414 3 6.58185 3 6.33726V4.6Z"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </g>
+  </svg>
+  <span>Filtros</span>
+</button>
+
 <div class="contenedor-filtros">
-  <div class="calendario">
+
+  @if (menuAbierto)
+  {
+    <div class="overlay-cristal" (click)="toggleFiltros()"></div>
+
+    <div class="menu-flotante">
+      <div class="menu-header">
+        <h4>Selecciona los filtros</h4>
+        <button class="btn-cerrar" (click)="toggleFiltros()">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <path stroke="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M10.9393 12L6.9696 15.9697L8.03026 17.0304L12 13.0607L15.9697 17.0304L17.0304 15.9697L13.0607 12L17.0303 8.03039L15.9696 6.96973L12 10.9393L8.03038 6.96973L6.96972 8.03039L10.9393 12Z" fill="#080341"></path>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <div class="menu-body">
+        <div class="contenedor-filtro">
+          <h3>Periodo</h3>
+          <div class="opciones-fecha">
+            <button type="button" [class.seleccionado]="rangoFecha === 'hoy'" (click)="seleccionarFecha('hoy')">Hoy</button>
+            <button type="button" [class.seleccionado]="rangoFecha === 'ayer'" (click)="seleccionarFecha('ayer')">Ayer</button>
+            <button type="button" [class.seleccionado]="rangoFecha === 'semana'" (click)="seleccionarFecha('semana')">Últimos 7 días</button>
+            <button type="button" [class.seleccionado]="rangoFecha === 'mes'" (click)="seleccionarFecha('mes')">Últimos 30 días</button>
+          </div>
+        </div>
+
+        <div class="contenedor-filtro">
+          <h3>Tipo de Comprobante</h3>
+          @for (opcion of opcionesComprobante; track opcion.valor) {
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                [value]="opcion.valor"
+                [checked]="comprobantesSeleccionados.includes(opcion.valor)"
+                (change)="onComprobanteChange($event)">
+              <span>{{ opcion.etiqueta }}</span>
+            </label>
+          }
+        </div>
+
+        <div class="contenedor-filtro">
+          <h3>Cajero / Usuario</h3>
+          @for (usuario of listaUsuarios(); track usuario.id) {
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                [checked]="estaUsuarioSeleccionado(usuario.id)"
+                (change)="toggleUsuario(usuario.id)">
+              <span>{{ usuario.username }}</span>
+            </label>
+          }
+        </div>
+
+        <div class="contenedor-filtro">
+          <h4>Método de Pago</h4>
+          @for (pago of opcionesMetodoPago; track pago.valor) {
+            <label class="checkbox-item">
+              <input
+                type="checkbox"
+                [checked]="estaMetodoPagoSeleccionado(pago.valor)"
+                (change)="toggleMetodoPago(pago.valor)">
+              <span>{{ pago.etiqueta }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <button class="btn-aplicar" (click)="aplicarFiltros()">Aplicar</button>
+        <button class="btn-limpiarFiltros" (click)="limpiarFiltros()">
+          <svg viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracurrentColorerCarrier" stroke-linecurrentcap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_icurrentColoronCarrier"><title>currentColorlear-filter-filled</title>
+              <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="currentColorlear-filter" fill="currentColor" transform="translate(42.666667, 85.333333)">
+                  <path
+                    d="M320,170.666667 C348.289759,170.666667 375.420843,181.90473 395.424723,201.90861 C415.428604,221.91249 426.666667,249.043574 426.666667,277.333333 C426.666667,336.243707 378.910373,384 320,384 C261.089627,384 213.333333,336.243707 213.333333,277.333333 C213.333333,218.42296 261.089627,170.666667 320,170.666667 Z M320,192 C272.871701,192 234.666667,230.205035 234.666667,277.333333 C234.666667,324.461632 272.871701,362.666667 320,362.666667 C367.128299,362.666667 405.333333,324.461632 405.333333,277.333333 C405.333333,230.205035 367.128299,192 320,192 Z M356.543147,225.705237 L371.628096,240.790187 L335.083904,277.333237 L371.628096,313.87648 L356.543147,328.961429 L319.999904,292.417237 L283.456853,328.961429 L268.371904,313.87648 L304.914904,277.333237 L268.371904,240.790187 L283.456853,225.705237 L319.999904,262.248237 L356.543147,225.705237 Z M341.333333,1.42108547e-14 L192,181.999 L192,304 L149.333333,304 L149.333,182 L7.10542736e-15,1.42108547e-14 L341.333333,1.42108547e-14 Z"
+                    id="Combined-Shape"></path>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  }
+
+
+  <!--div class="calendario">
     <button class="btn-calendario">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -45,5 +151,5 @@
       <option value="mes">Últimos 30 días</option>
     </select>
 
-  </div>
+  </div-->
 </div>

@@ -1,5 +1,5 @@
 import { inject, Injectable, Service, signal } from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { AuthService } from './auth.service';
 import {PageResponse} from '../models/pagination.model';
 import { environment } from '../../environments/environment';
@@ -8,6 +8,16 @@ export interface DetallesVenta
 {
   productoId: string;
   cantidad: number;
+}
+
+export interface FiltrosVenta
+{
+  rangoFecha?: string;
+  fechaInicio?: Date | null;
+  fechaFin?: Date | null;
+  tiposComprobante?: string[]; // ['NOTA_VENTA', 'BOLETA', 'FACTURA']
+  metodosPago?: string[]; // ['EFECTIVO', 'YAPE_PLIN', 'TARJETA']
+  usuarioIds?: string[];
 }
 
 export interface VentaRequest
@@ -67,6 +77,10 @@ export class VentaService {
 
   ticketParaImprimir = signal<VentaResponse | null>(null);
 
+  filtrosActivos = signal<FiltrosVenta | null>(null);
+
+  paginaActual = signal<number>(0);
+
   imprimirTicketInterno(venta: VentaResponse) {
     this.ticketParaImprimir.set(venta);
 
@@ -103,10 +117,13 @@ export class VentaService {
 
   obtenerVentas(page: number)
   {
-    return this.http.get<PageResponse<VentaResponse>>(`${this.apiUrl}?page=${page}&size=10`).subscribe({
+    this.filtrosActivos.set(null);
+
+    this.http.get<PageResponse<VentaResponse>>(`${this.apiUrl}?page=${page}&size=10`).subscribe({
       next: (response: PageResponse<VentaResponse>) =>
       {
         this.ventasRealizadas.set(response);
+        this.paginaActual.set(page);
         console.log("ventas cargadas con exito");
       },
       error: (error) =>
@@ -135,6 +152,54 @@ export class VentaService {
       },
       error: (error) => console.error('Error al filtrar ventas por fecha:', error)
     });
+
+  }
+
+  filtrarVentas(filtros: FiltrosVenta, page: number = 0)
+  {
+    this.filtrosActivos.set(filtros);
+
+    const aLocalISO = (fecha: Date) => {
+      const offset = fecha.getTimezoneOffset() * 60000;
+      return new Date(fecha.getTime() - offset).toISOString().slice(0, 19);
+    };
+
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('size', '10');
+
+    if (filtros.fechaInicio)
+      params = params.set('fechaInicio', aLocalISO(filtros.fechaInicio));
+
+    if (filtros.fechaFin)
+      params = params.set('fechaFin', aLocalISO(filtros.fechaFin));
+
+    if (filtros.tiposComprobante?.length)
+      params = params.set('tiposComprobante', filtros.tiposComprobante.join(','));
+
+    if (filtros.metodosPago?.length)
+      params = params.set('metodosPago', filtros.metodosPago.join(','));
+
+    if (filtros.usuarioIds?.length)
+      params = params.set('usuarioIds', filtros.usuarioIds.join(','));
+
+    this.http.get<PageResponse<VentaResponse>>(`${this.apiUrl}/filtrar`, { params }).subscribe({
+      next: (respuesta) => {
+        this.ventasRealizadas.set(respuesta);
+        this.paginaActual.set(page);
+      },
+      error: (error) => console.error('Error al filtrar ventas:', error)
+    });
+  }
+
+  cargarPagina(page: number = this.paginaActual())
+  {
+    const filtros = this.filtrosActivos();
+
+    if (filtros)
+      this.filtrarVentas(filtros, page);
+    else
+      this.obtenerVentas(page);
 
   }
 
