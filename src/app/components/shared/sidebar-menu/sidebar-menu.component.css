@@ -115,10 +115,10 @@
   transition: transform 0.15s ease;
 }
 
-.sidebar-nav a:hover .icono,
-.icono:hover {
-  transition: background-color 0.3s ease, transform 0.15s ease;
-}
+/*.sidebar-nav a:hover .icono,*/
+/*.icono:hover {*/
+/*  transition: background-color 0.3s ease, transform 0.15s ease;*/
+/*}*/
 
 .icono svg,
 .btn-logout svg
