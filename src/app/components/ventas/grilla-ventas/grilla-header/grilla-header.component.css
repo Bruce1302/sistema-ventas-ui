@@ -362,12 +362,12 @@
   scale: 1.1;
 }
 
-
 .menu-footer
 {
   display: flex;
   justify-content: end;
   gap: 20px;
+  margin-top: 1rem;
   align-items: center;
 }
 
@@ -432,7 +432,7 @@
 
 }
 
-@media (max-width: 620px)
+@media (max-width: 650px)
 {
   /*.texto-header p, .texto-header h2 span
   {
@@ -445,10 +445,32 @@
     padding: 5px;
   }*/
 
+  .menu-flotante
+  {
+    min-width: 300px;
+    width: 85%;
+  }
+
+  .menu-body
+  {
+    grid-template-columns: 1fr;
+    /*grid-template-rows: 1fr 1fr 1fr;*/
+    grid-template-areas: "periodo"
+                         "comprobante"
+                         "metodoPago"
+                         "usuarios";
+  }
+
+
 }
 
 @media (max-width: 500px)
 {
+  .menu-flotante
+  {
+    width: 95%;
+  }
+
   .btn-filtros span
   {
     display: none;
