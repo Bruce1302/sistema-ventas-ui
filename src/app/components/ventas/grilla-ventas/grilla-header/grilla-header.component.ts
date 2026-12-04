@@ -32,7 +32,7 @@ export class GrillaHeaderComponent {
   usuariosSeleccionados: string[] = [];
 
   opcionesComprobante = [
-    { valor: 'NOTA_VENTA', etiqueta: 'Nota de Venta' },
+    { valor: 'NOTA_VENTA', etiqueta: 'Ticket' },
     { valor: 'BOLETA', etiqueta: 'Boleta' },
     { valor: 'FACTURA', etiqueta: 'Factura' }
   ];
@@ -70,6 +70,15 @@ export class GrillaHeaderComponent {
     this.fechaExacta = valor;
     if (valor)
       this.rangoFecha = '';
+
+  }
+
+  toggleComprobante(valor: string)
+  {
+    if (this.comprobantesSeleccionados.includes(valor))
+      this.comprobantesSeleccionados = this.comprobantesSeleccionados.filter(c => c !== valor);
+    else
+      this.comprobantesSeleccionados = [...this.comprobantesSeleccionados, valor];
 
   }
 

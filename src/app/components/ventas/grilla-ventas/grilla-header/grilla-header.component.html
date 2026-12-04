@@ -72,16 +72,17 @@
 
         <div class="contenedor-filtro comprobante">
           <h3>Tipo de Comprobante</h3>
-          @for (opcion of opcionesComprobante; track opcion.valor) {
-            <label class="checkbox-item">
-              <input
-                type="checkbox"
-                [value]="opcion.valor"
-                [checked]="comprobantesSeleccionados.includes(opcion.valor)"
-                (change)="onComprobanteChange($event)">
-              <span>{{ opcion.etiqueta }}</span>
-            </label>
-          }
+          <div class="opciones-chips comprobante">
+            @for (opcion of opcionesComprobante; track opcion.valor) {
+              <button
+                type="button"
+                class="chip-btn"
+                [class.seleccionado]="comprobantesSeleccionados.includes(opcion.valor)"
+                (click)="toggleComprobante(opcion.valor)">
+                {{ opcion.etiqueta }}
+              </button>
+            }
+          </div>
         </div>
 
         <div class="contenedor-filtro usuarios">
@@ -99,15 +100,17 @@
 
         <div class="contenedor-filtro metodoPago">
           <h3>Método de Pago</h3>
-          @for (pago of opcionesMetodoPago; track pago.valor) {
-            <label class="checkbox-item">
-              <input
-                type="checkbox"
-                [checked]="estaMetodoPagoSeleccionado(pago.valor)"
-                (change)="toggleMetodoPago(pago.valor)">
-              <span>{{ pago.etiqueta }}</span>
-            </label>
-          }
+          <div class="opciones-chips metodoPago">
+            @for (pago of opcionesMetodoPago; track pago.valor) {
+              <button
+                type="button"
+                class="chip-btn"
+                [class.seleccionado]="estaMetodoPagoSeleccionado(pago.valor)"
+                (click)="toggleMetodoPago(pago.valor)">
+                {{ pago.etiqueta }}
+              </button>
+            }
+          </div>
         </div>
       </div>
 

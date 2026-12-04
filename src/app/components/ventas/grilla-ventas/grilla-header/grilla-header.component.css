@@ -166,7 +166,7 @@
 .menu-body
 {
   display: grid;
-  grid-template-columns: 1.25fr .75fr;
+  grid-template-columns: .65fr .5fr;
   /*grid-template-rows: 1fr 1fr 1fr;*/
   grid-template-areas: "periodo usuarios"
                        "comprobante usuarios"
@@ -194,7 +194,7 @@
 
 .contenedor-filtro h3
 {
-  font-size: .85rem;
+  font-size: .95rem;
   font-weight: 500;
 }
 
@@ -257,6 +257,84 @@
 {
   outline: none;
   box-shadow: 0 0 5px #0d6efd;
+}
+
+.opciones-chips
+{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.chip-btn
+{
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px dashed #e2e8f0;
+  background-color: white;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.opciones-chips.comprobante .chip-btn
+{
+  border-color: #d0810a;
+  color: #b46e06;
+}
+
+.opciones-chips.comprobante .chip-btn:hover
+{
+  background-color: #fffaf2;
+  box-shadow: 0 0 3px #d0810a;
+}
+
+.opciones-chips.comprobante .chip-btn.seleccionado
+{
+  background-color: #d0810a;
+  border-color: #d0810a;
+  color: white;
+}
+
+.opciones-chips.metodoPago .chip-btn
+{
+  border-color: #21931a;
+  color: #21931a;
+}
+
+.opciones-chips.metodoPago .chip-btn:hover
+{
+  background-color: #ecfdeb;
+  box-shadow: 0 0 3px #21931a;
+}
+
+.opciones-chips.metodoPago .chip-btn.seleccionado
+{
+  background-color: #21931a;
+  border-color: #21931a;
+  color: white;
+}
+
+.checkbox-item
+{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #475569;
+  cursor: pointer;
+}
+
+.checkbox-item input
+{
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: #0d6efd;
 }
 
 .btn-cerrar
@@ -354,10 +432,9 @@
 
 }
 
-@media (max-width: 600px)
+@media (max-width: 620px)
 {
-
-  .texto-header p, .texto-header h2 span
+  /*.texto-header p, .texto-header h2 span
   {
     display: none;
   }
@@ -366,6 +443,15 @@
   {
     width: 100px;
     padding: 5px;
+  }*/
+
+}
+
+@media (max-width: 500px)
+{
+  .btn-filtros span
+  {
+    display: none;
   }
 }
 
