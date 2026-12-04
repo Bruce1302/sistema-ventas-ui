@@ -40,42 +40,51 @@
 
   padding: 12px 15px;
   border-radius: 12px;
-  transition: all 0.3s ease-in-out;
+  /*transition: all 0.3s ease-in-out;*/
 }
 
 
-.home-opcion a .icono
+.home-opcion .icono
 {
-  /*border: 3px solid #d6faff;*/
   color: #08879a;
   box-shadow: 0 0 20px #d6faff;
 }
 
-.inventario-opcion a .icono
+.inventario-opcion .icono
 {
-  /*border: 3px solid #ffe8d6;*/
   color: #ab4f07;
   box-shadow: 0 0 20px #ffe8d6;
 }
 
-.usuarios-opcion a .icono
+.usuarios-opcion .icono
 {
-  /*border: 3px solid #efd6ff;*/
   color: #490277;
   box-shadow: 0 0 20px #efd6ff;
 }
 
-.ventas-opcion a .icono
+.ventas-opcion .icono
 {
-  /*border: 3px solid #edffd6;*/
   color: #488002;
   box-shadow: 0 0 20px #e3fdc2;
 }
 
-.home-opcion a .icono:hover
+.icono svg
+{
+  width: 25px;
+  height: 25px;
+  color: inherit;
+}
+
+.home-opcion .icono:hover
 {
   background-color: #d6faff;
   color: #08879a;
+}
+
+.sidebar-nav a,
+.sidebar-nav .btn-logout,
+.icono {
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inventario-opcion a .icono:hover, .inventario-opcion a.activo .icono
@@ -103,7 +112,12 @@
   justify-content: center;
   padding: 10px;
   border-radius: 8px;
-  transition: all 0.3s ease;
+  transition: transform 0.15s ease;
+}
+
+.sidebar-nav a:hover .icono,
+.icono:hover {
+  transition: background-color 0.3s ease, transform 0.15s ease;
 }
 
 .icono svg,
@@ -172,5 +186,32 @@
     padding: 6px;
     border-radius: 8px;
     transition: all 0.3s ease-in-out;
+  }
+}
+
+@media (max-width: 450px) {
+  .sidebar,
+  :host
+  {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .sidebar-nav ul
+  {
+    padding: 14px 16px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .sidebar-nav a,
+  .btn-logout
+  {
+    padding: 6px;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
   }
 }

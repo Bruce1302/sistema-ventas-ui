@@ -424,27 +424,16 @@
 {
   :host
   {
-    width: 90%;
+    width: 100%;
     margin: 0 auto;
-    min-width: 350px;
-    padding: 10px;
+    min-width: 0;
+    padding: 14px 16px;
   }
 
 }
 
 @media (max-width: 650px)
 {
-  /*.texto-header p, .texto-header h2 span
-  {
-    display: none;
-  }
-
-  .contenedor-filtrosRapidos select
-  {
-    width: 100px;
-    padding: 5px;
-  }*/
-
   .menu-flotante
   {
     min-width: 300px;
@@ -461,11 +450,40 @@
                          "usuarios";
   }
 
-
 }
 
-@media (max-width: 500px)
+@media (max-width: 480px)
 {
+  :host
+  {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .icono-header
+  {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .icono-header svg
+  {
+    width: 20px;
+    height: 20px;
+  }
+
+  .texto-header h2
+  {
+    font-size: 0.98rem;
+  }
+
+  .btn-filtros
+  {
+    padding: 8px 12px;
+    flex-shrink: 0;
+  }
+
   .menu-flotante
   {
     width: 95%;
@@ -475,5 +493,6 @@
   {
     display: none;
   }
+
 }
 

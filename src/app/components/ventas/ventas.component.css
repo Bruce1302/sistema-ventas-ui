@@ -7,6 +7,8 @@
 
 .contenedor-principal
 {
+  width: 100%;
+  max-width: 100%;
   display: grid;
   grid-template-columns: 120px 1fr;
   grid-template-areas:
@@ -24,6 +26,8 @@
 .contenedor-grillaVentas
 {
   grid-area: ventas;
+  width: 100%;
+  min-width: 0;
 }
 
 @media (max-width: 860px)
@@ -34,5 +38,13 @@
     grid-template-areas:
       "sidebar"
       "ventas";
+
+    padding: 15px 10px;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    max-height: none;
   }
 }

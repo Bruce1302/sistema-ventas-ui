@@ -42,6 +42,8 @@
   display: grid;
   gap: 20px;
   max-width: 1700px;
+  width: 100%;
+  min-width: 0;
 }
 
 .contenedor-grilla
@@ -185,7 +187,6 @@
   display: flex;
   align-self: center;
   justify-content: space-around;
-
 }
 
 .contenedor-tipoComprobante
@@ -575,4 +576,39 @@
   font-size: 1rem;
   color: #1e293b;
   text-align: center;
+}
+
+@media (max-width: 480px)
+{
+  .contenedor-grilla
+  {
+    grid-template-columns: 1fr; /* Ocupa exactamente el 100% disponible sin forzar 290px */
+    padding: 0;           /* Padding lateral simétrico y cómodo en móvil */
+  }
+
+  .venta-card
+  {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 10px;
+    box-sizing: border-box;
+  }
+
+  .venta-resumen
+  {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 370px)
+{
+  .contenedor-cajero-prods
+  {
+    flex-direction: column;
+  }
+  .contenedor-ProductosVendidos
+  {
+    padding-left: 0;
+    justify-content: start;
+  }
 }
