@@ -1,7 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*
+{
+  font-family: 'Poppins', sans-serif;
+}
 
 .contenedor-principal
 {
-  background: linear-gradient(to bottom, #a0c8f3, #ffffff);
+  background: linear-gradient(to bottom, #68affd, #ffffff);
   /*border: 1px solid black;*/
   /*margin-top: 2rem;*/
   padding-top: 5rem;
@@ -10,10 +15,9 @@
 .login-contenedor
 {
   display: flex;
-  /*border: 2px solid black;*/
   width: 90%;
-  max-width: 600px;
-  padding:1.5rem;
+  max-width: 560px;
+  padding:2rem 1.5rem;
 
   margin: 0 auto;
   align-items: center;
@@ -27,17 +31,36 @@
   box-shadow: 0px 35px 68px 0px rgb(225 230 238 / 0.5), inset 0px -8px 16px 0px rgb(225 229 238 / 0.6), inset 0px 11px 28px 0px rgb(255, 255, 255);
 }
 
-.login-contenedor h3
+.header-form
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-form svg
+{
+  width: 100px;
+  height: 100px;
+  color: #2b4f83;
+}
+
+.header-form h3
 {
   font-family: "Staatliches", sans-serif;
   font-weight: 400;
   font-style: normal;
-
   font-size: clamp(2.5rem, 0.3rem + 4.8vw, 3rem);
+  margin: 0;
+  color: #2b4f83;
+}
 
-  margin-bottom: 1rem;
-
-  color: #0a6ad2;
+.header-form p
+{
+  font-size: clamp(0.75rem, 0.571rem + 0.476vw, 1rem);
+  margin: 0;
+  text-align: center;
 }
 
 .form-contenedor
@@ -46,7 +69,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  /*gap: 10px;*/
   align-content: center;
   justify-content: center;
 
@@ -56,7 +79,7 @@
 {
   /*border: 1px solid blue;*/
   width: 60%;
-  margin: 1rem auto 1.5rem auto;
+  margin: 1rem auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -223,7 +246,13 @@
 
   .campos-contenedor
   {
-    width: 90%;
+    width: 70%;
+  }
+
+  .header-form svg
+  {
+    width: 80px;
+    height: 80px;
   }
 
 }
@@ -232,13 +261,26 @@
 {
   .login-contenedor
   {
-    width: 80%;
+    width: 70%;
   }
 
   .campos-contenedor
   {
     width: 90%;
   }
+
+  .header-form svg
+  {
+    width: 75px;
+    height: 75px;
+  }
+
+  .campos-contenedor
+  {
+    margin: .7rem auto;
+  }
+
+
 
 
 }
