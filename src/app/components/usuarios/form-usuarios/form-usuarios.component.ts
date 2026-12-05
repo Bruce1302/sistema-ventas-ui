@@ -1,6 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Usuario, UsuarioService } from '../../../services/usuario.service';
+import { ToastService } from '../../../services/toast.service';
 
 @Component({
   imports: [
@@ -14,6 +15,7 @@ import { Usuario, UsuarioService } from '../../../services/usuario.service';
 export class FormUsuariosComponent {
 
   usuarioService = inject(UsuarioService);
+  toastService = inject(ToastService);
   usuarios = this.usuarioService.usuarios
 
   private fb = inject(FormBuilder);
@@ -89,11 +91,14 @@ export class FormUsuariosComponent {
             this.usuarioService.obtenerUsuarios();
 
             console.log('Usuario actualizado exitosamente');
+            this.toastService.mostrar('Usuario actualizado exitosamente', 'exito');
             this.cancelarEdicion();
           },
           error: (error) =>
           {
-            console.error('Error al editar el usuario:', error);
+            console.error('Error al editar el usuario', error);
+            this.toastService.mostrar('Error al editar el usuario', 'error');
+
           }
         });
 
@@ -105,9 +110,14 @@ export class FormUsuariosComponent {
           {
             this.usuarioService.obtenerUsuarios();
             this.cancelarEdicion(); // Reutilizamos el mtodo cancelar para limpiar el formulario
+            this.toastService.mostrar('Usuario guardado exitosamente', 'exito');
             console.log('Usuario guardado exitosamente');
           },
-          error: (error) => console.error('Error al agregar el usuario:', error)
+          error: (error) =>
+          {
+            console.error('Error al agregar el usuario:', error);
+            this.toastService.mostrar(error?.error.error, 'error');
+          }
         });
       }
 
