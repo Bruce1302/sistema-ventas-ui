@@ -1,5 +1,5 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+import {Component, inject, OnInit} from '@angular/core';
+import { RouterLink} from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProductosComponent } from '../productos/productos.component';
 import {CarritoComponent} from '../carrito/carrito.component';

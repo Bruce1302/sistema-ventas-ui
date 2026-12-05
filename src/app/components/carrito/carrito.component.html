@@ -62,9 +62,30 @@
           </span>
 
           <div class="cantidad-control">
-            <button class="btn-cantidad" (click)="disminuirCantidad(itemCarrito.productoId)">-</button>
-            <input #cantidadInput value="1" min="1" [max]="itemCarrito.stock" type="number" value="{{ itemCarrito.cantidad }}" readonly>
-            <button class="btn-cantidad" (click)="aumentarCantidad(itemCarrito.productoId)">+</button>
+            <button
+              type="button"
+              class="btn-cantidad"
+              (click)="disminuirCantidad(itemCarrito.productoId)"
+              [disabled]="itemCarrito.cantidad === 1">
+              -
+            </button>
+
+            <input
+              type="number"
+              min="1"
+              [max]="itemCarrito.stock"
+              [value]="itemCarrito.cantidad"
+              (input)="cambiarCantidadManual(itemCarrito.productoId, $event)"
+              (blur)="restaurarSiVacio($event, itemCarrito.cantidad)"
+              (keydown.enter)="$any($event.target).blur()">
+
+            <button
+              type="button"
+              class="btn-cantidad"
+              (click)="aumentarCantidad(itemCarrito.productoId)"
+              [disabled]="itemCarrito.stock !== undefined && itemCarrito.cantidad >= itemCarrito.stock">
+              +
+            </button>
           </div>
         </div>
 

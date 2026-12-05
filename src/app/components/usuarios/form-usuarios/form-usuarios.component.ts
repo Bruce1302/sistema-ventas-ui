@@ -1,6 +1,6 @@
 import { Component, effect, inject } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Usuario, UsuarioService } from '../../../services/usuario.service';
+import { UsuarioService } from '../../../services/usuario.service';
 import { ToastService } from '../../../services/toast.service';
 
 @Component({

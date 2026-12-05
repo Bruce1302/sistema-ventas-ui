@@ -20,7 +20,6 @@ export class CarritoService {
 
   carrito = signal<CarritoItem[]>([]);
 
-
   itemCarrito: CarritoItem = {productoId: '', nombre: '', cantidad: 0, subTotal: 0, precio: 0, stock: 0};
 
   agregarItem(producto: Producto, cantidadSeleccionada: number) {
@@ -92,6 +91,25 @@ export class CarritoService {
     }));
   }
 
+  establecerCantidad(productoId: string, cantidad: number)
+  {
+    this.carrito.update(items => items.map(item => {
+      if (item.productoId === productoId) {
+        const precioUnitario = item.precio ?? (item.subTotal / item.cantidad);
+        const cantidadFinal = item.stock !== undefined
+          ? Math.min(Math.max(1, cantidad), item.stock)
+          : Math.max(1, cantidad);
+
+        return {
+          ...item,
+          cantidad: cantidadFinal,
+          subTotal: cantidadFinal * precioUnitario
+        };
+      }
+      return item;
+    }));
+  }
+
   limpiarCarrito()
   {
     this.carrito.set([]);
@@ -110,5 +128,25 @@ export class CarritoService {
     return this.carrito;
   }
 
+  sincronizarConCatalogo(productosFrescos: Producto[])
+  {
+    this.carrito.update(items =>
+      items.map(item => {
+        const productoActual = productosFrescos.find(p => p.id === item.productoId);
+        if (!productoActual) return item;
+
+        // Si el stock bajó por debajo de lo que había en el carrito, lo ajustamos al máximo real
+        const cantidadAjustada = Math.min(item.cantidad, Math.max(1, productoActual.stock));
+
+        return {
+          ...item,
+          stock: productoActual.stock,
+          precio: productoActual.precio,
+          cantidad: cantidadAjustada,
+          subTotal: cantidadAjustada * productoActual.precio
+        };
+      })
+    );
+  }
 
 }

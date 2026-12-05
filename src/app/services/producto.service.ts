@@ -47,6 +47,7 @@ export class ProductoService {
       next: (productos: Producto[]) =>
       {
         this.topProductos.set(productos);
+        this.carritoService.sincronizarConCatalogo(productos);
         console.log('productos cargados con exito:', this.topProductos);
       },
 
@@ -64,6 +65,7 @@ export class ProductoService {
     this.http.get<PageResponse<Producto>>(`${this.apiUrl}?page=${page}&size=10`).subscribe({
       next: (response: PageResponse<Producto>) => {
         this.productosPaginados.set(response);
+        this.carritoService.sincronizarConCatalogo(response.content);
         this.paginaActual.set(page);
         console.log(`Productos de la página ${page} cargados con éxito`);
       },
@@ -151,6 +153,7 @@ export class ProductoService {
     this.http.get<PageResponse<Producto>>(`${this.apiUrl}/filtrar`, { params }).subscribe({
       next: (respuesta) => {
         this.productosPaginados.set(respuesta);
+        this.carritoService.sincronizarConCatalogo(respuesta.content);
         this.paginaActual.set(page);
       },
       error: (error) => console.error('Error al filtrar productos:', error)

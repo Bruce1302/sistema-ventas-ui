@@ -3,7 +3,6 @@ import {CarritoItem, CarritoService} from '../../services/carrito.service';
 import { DetallesVenta, VentaRequest, VentaResponse, VentaService } from '../../services/venta.service';
 import {ProductoService} from '../../services/producto.service';
 import { DecimalPipe, NgClass } from '@angular/common';
-import { Producto, ProductosComponent } from '../productos/productos.component';
 import { ToastService } from '../../services/toast.service';
 import { TiendaService } from '../../services/tienda.service';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -206,6 +205,43 @@ export class CarritoComponent {
 
       }
     );
+  }
+
+  cambiarCantidadManual(productoId: string, event: Event)
+  {
+    const input = event.target as HTMLInputElement;
+
+    // Si el cajero borra temporalmente el número para escribir otro (input vacío), esperamos sin romper nada
+    if (input.value === '') return;
+
+    let nuevaCantidad = parseInt(input.value, 10);
+
+    if (isNaN(nuevaCantidad) || nuevaCantidad < 1) {
+      nuevaCantidad = 1;
+      input.value = '1';
+    }
+
+    const itemActual = this.listaCarrito().find(i => i.productoId === productoId);
+
+    // Validación de stock con Toast
+    if (itemActual && itemActual.stock !== undefined && nuevaCantidad > itemActual.stock) {
+      this.toastService.mostrar(
+        `Stock insuficiente. Solo hay ${itemActual.stock} unidades disponibles.`,
+        'error'
+      );
+      nuevaCantidad = itemActual.stock;
+      input.value = String(itemActual.stock);
+    }
+
+    this.carritoService.establecerCantidad(productoId, nuevaCantidad);
+  }
+
+  restaurarSiVacio(event: Event, cantidadActual: number)
+  {
+    const input = event.target as HTMLInputElement;
+    if (!input.value || parseInt(input.value, 10) < 1)
+      input.value = String(cantidadActual);
+
   }
 
   private abrirComprobantePdf(ventaId: string)

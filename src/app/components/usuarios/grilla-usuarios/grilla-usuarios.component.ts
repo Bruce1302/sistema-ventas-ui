@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Usuario, UsuarioService } from '../../../services/usuario.service';
-import { Validators } from '@angular/forms';
 import { NgClass } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 

@@ -1,9 +1,7 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {debounceTime, distinctUntilChanged} from 'rxjs';
-import {Producto} from '../../productos/productos.component';
 import {ProductoService} from '../../../services/producto.service';
-import {PageResponse} from '../../../models/pagination.model';
 import { CategoriaService } from '../../../services/categoria.service';
 import { NgClass } from '@angular/common';
 
@@ -32,8 +30,6 @@ export class BarraBuscarComponent implements OnInit {
   stockMenorA: number | null = null;
 
   filtrosActivos = this.productoService.filtrosActivos;
-
-  //productosPaginados = this.productoService.productosPaginados;
 
   onStockCheckboxChange(event: Event) {
     const checkbox = event.target as HTMLInputElement;
@@ -124,22 +120,6 @@ export class BarraBuscarComponent implements OnInit {
     return this.categoriasSeleccionadas.includes(id);
   }
 
-  /*
-  aplicarFiltros()
-  {
-    // Si la cantidad de seleccionados es igual al total de categorías existentes ya no se filtrara y se usa todos los productos
-    if (this.categoriasSeleccionadas.length === this.listaCategorias().length)
-    {
-      this.productoService.obtenerProductosPaginados(0);
-      this.menuAbierto = false;
-      return;
-    }
-
-    // Si no están todas seleccionadas, pasamos los IDs indicados para filtrar
-    this.productoService.filtrarPorCategorias(this.categoriasSeleccionadas);
-    this.menuAbierto = false;
-  }
-*/
   aplicarFiltros()
   {
     // Validación rapida si ambos inputs tienen valor invertido

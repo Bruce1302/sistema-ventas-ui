@@ -66,6 +66,7 @@ export interface Producto
     this.productoService.obtenerTopProductos();
 
     this.buscarProductos();
+
   }
 
   agregarAlCarrito(producto: Producto, cantidad: string)
@@ -100,6 +101,7 @@ export interface Producto
         next: (coincidencias: PageResponse<Producto>) => {
           // El Signal cambia los cards automaticamente
           this.topProductos.set(coincidencias.content);
+          this.carritoService.sincronizarConCatalogo(coincidencias.content);
         },
         error: (error) => console.log('Error en     la búsqueda', error)
       });

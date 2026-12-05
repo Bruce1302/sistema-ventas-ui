@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, inject, OnInit, Output, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { DatePipe, DecimalPipe, NgClass, TitleCasePipe } from '@angular/common';
 import { VentaResponse, VentaService } from '../../../services/venta.service';
 import { AuthService } from '../../../services/auth.service';
@@ -101,21 +101,6 @@ export class GrillaVentasComponent implements OnInit{
   {
     this.ventaService.imprimirTicketInterno(venta);
   }
-
-  /*eliminarVenta(id: string)
-  {
-    this.ventaService.eliminarVenta(id).subscribe({
-      next: () =>
-      {
-        this.cambiarPagina(this.paginaActual());
-        console.log('Venta eliminada');
-      },
-      error: (error) =>
-      {
-        console.log('Error al eliminar la venta');
-      }
-    })
-  }*/
 
   reenviarVenta(id: string)
   {

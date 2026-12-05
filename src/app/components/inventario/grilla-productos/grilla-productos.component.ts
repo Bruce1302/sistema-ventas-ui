@@ -4,9 +4,9 @@ import { CategoriaService } from '../../../services/categoria.service';
 import {NgClass} from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Producto } from '../../productos/productos.component';
-import { RouterLink } from '@angular/router';
 import { ToastService } from '../../../services/toast.service';
 import { ConfirmacionService } from '../../../services/confirmacion.service';
+import { CarritoService } from '../../../services/carrito.service';
 
 @Component({
   imports: [
@@ -22,6 +22,7 @@ export class GrillaProductosComponent implements OnInit {
   private productoService = inject(ProductoService);
   private categoriaService = inject(CategoriaService);
   private toastService = inject(ToastService);
+  private carritoService = inject(CarritoService);
   private confirmacionService = inject(ConfirmacionService);
   private fb = inject(FormBuilder);
 
@@ -46,11 +47,9 @@ export class GrillaProductosComponent implements OnInit {
     this.categoriaService.obtenerCategorias();
   }
 
-  cambiarPagina(nuevaPagina: number) {
-    //this.paginaActual.set(nuevaPagina);
+  cambiarPagina(nuevaPagina: number)
+  {
 
-    //le pasamos el bloque de ventas que necesitamos
-    //this.productoService.obtenerProductosPaginados(nuevaPagina);
     this.productoService.cargarPagina(nuevaPagina);
   }
 
@@ -109,9 +108,16 @@ export class GrillaProductosComponent implements OnInit {
       next: () => {
         this.cancelarEdicion(id);
         this.productoService.cargarPagina();
-        //this.productoService.obtenerProductosPaginados(this.paginaActual());
         this.toastService.mostrar('Producto actualizado exitosamente', 'exito');
         this.guardando.set(false);
+        this.carritoService.sincronizarConCatalogo([{
+          id,
+          nombre: datosEditados.nombre,
+          precio: datosEditados.precio,
+          stock: datosEditados.stock,
+          codigo: datosEditados.codigo,
+          categoriaId: datosEditados.categoriaId
+        } as Producto]);
 
       },
       error: (error) => {
