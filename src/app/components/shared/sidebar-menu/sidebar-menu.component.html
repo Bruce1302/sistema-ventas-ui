@@ -44,7 +44,7 @@
           </a>
         </li>
 
-        @if (rolUsuario() === 'ADMIN' || 'SUPER_ADMIN')
+        @if (rolUsuario() === 'ADMIN' || rolUsuario() === 'SUPER_ADMIN')
         {
           <li class="usuarios-opcion">
             <a routerLink="/usuarios" routerLinkActive="activo" title="Usuarios" [routerLinkActiveOptions]="{ exact: true }">
