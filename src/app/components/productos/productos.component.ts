@@ -112,8 +112,7 @@ export interface Producto
 
     const resultadosActuales = this.topProductos();
 
-    // si ya había 1 producto en pantalla
-    if (resultadosActuales.length === 1)
+    if (resultadosActuales.length === 1 && (resultadosActuales[0].codigo === texto || resultadosActuales[0].nombre.toLowerCase().includes(texto.toLowerCase())))
     {
       this.agregarYLimpiar(resultadosActuales[0]);
       return;
