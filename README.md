@@ -1,59 +1,93 @@
-# SistemaVentasUi
+# Sistema de Ventas UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+Aplicación web tipo Single Page Application (SPA) desarrollada con Angular 22 para la gestión operativa de puntos de venta (POS), control de inventario y emisión de comprobantes electrónicos en entornos multitienda.
 
-## Development server
+**Aplicación en producción:** [https://sistema-ventas-ui.pages.dev](https://sistema-ventas-ui.pages.dev)
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## Características Principales
+
+* **Punto de Venta (POS) Reactivo:**
+  * Catálogo inicial de productos de mayor rotación y buscador reactivo con retraso controlado (*debounce* de 300 ms) y soporte para lector de código de barras.
+  * Carrito de compras en tiempo real con validación de stock disponible, cálculo automático de subtotales, selección de método de pago (Efectivo, Yape/Plin, Tarjeta) y generación de cabecera `X-Idempotency-Key` para evitar duplicidad en transacciones.
+  * Selector dinámico de comprobante (**Nota de Venta**, **Boleta** o **Factura**) gobernado por el indicador `facturacionActiva` de cada sucursal.
+* **Impresión Térmica Dual (80 mm):**
+  * Descarga e impresión directa del PDF oficial con código QR emitido mediante el proveedor de facturación electrónica (SUNAT).
+  * Componente dedicado (`<app-ticket-interno>`) con reglas `@media print` para emitir notas de venta internas en ticketeras de 80 mm sin depender de servicios externos.
+* **Historial de Ventas y Auditoría SUNAT:**
+  * Vista de tarjetas expandibles con paginación y filtros combinados por rango de fechas, tipo de comprobante, método de pago y cajero.
+  * Seguimiento del estado tributario (`ACEPTADO`, `PENDIENTE`, `RECHAZADO`) con opción de reenvío manual para comprobantes pendientes.
+* **Gestión de Inventario y Personal:**
+  * Módulo de productos con edición en línea (*inline editing*) de precios y stock, creación con reactivación automática de registros inactivos y filtros combinados por categoría y nivel de existencias.
+  * Administración de usuarios por sucursal con control de acceso basado en roles (`ADMIN` y `CAJERO`) mediante guardias de ruta (*Route Guards*).
+
+---
+
+## Stack Tecnológico
+
+* **Framework:** Angular 22 (Arquitectura *Standalone Components* y nuevo control de flujo `@if`, `@for`)
+* **Lenguaje:** TypeScript
+* **Gestión de Estado y Reactividad:** Angular Signals (`signal`, `computed`), RxJS
+* **Comunicación HTTP:** `HttpClient` con interceptores funcionales para inyección automática de JWT y manejo de sesión expirada
+* **Enrutamiento y Seguridad:** Angular Router con guardias funcionales (`CanActivateFn`)
+* **Estilos:** CSS modular responsivo + hojas de estilo de impresión (`@media print`)
+* **Despliegue:** Cloudflare Pages
+
+---
+
+## Estructura del Proyecto
+
+```text
+src/
+├── app/
+│   ├── components/          # Vistas y componentes de UI (login, home, productos, carrito, inventario, ventas-realizadas, usuarios, ticket-interno, shared)
+│   ├── guards/              # Protección de rutas por autenticación y rol (authGuard)
+│   ├── interceptors/        # Interceptor HTTP para adjuntar token JWT y gestionar expiración de sesión
+│   ├── services/            # Servicios HTTP y gestión de estado global con Signals (auth, tienda, producto, carrito, venta, usuario, toast)
+│   ├── app.config.ts        # Configuración global de proveedores (Router, HttpClient, interceptores)
+│   └── app.routes.ts        # Definición de rutas y control de acceso
+└── environments/
+    ├── environment.ts             # Configuración de producción (URL del API en la nube)
+    └── environment.development.ts # Configuración de desarrollo local (http://localhost:8080)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Requisitos previos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* Node.js 20+ (LTS)
+* npm 10+
+* Angular CLI 22+ (npm install -g @angular/cli)
 
-```bash
-ng generate component component-name
+## Instalación
+Clonar el repositorio e instalar dependencias:
+
+```text
+git clone [https://github.com/Bruce1302/sistema-ventas-ui.git](https://github.com/Bruce1302/sistema-ventas-ui.git)
+```
+```text
+cd sistema-ventas-ui
+```
+```text
+npm install
+```
+Configurar la URL del backend:
+Verifica que src/environments/environment.development.ts apunte a tu instancia local de Spring Boot:
+```text
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080'
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+Levantar el servidor de desarrollo:
+```text
+ng serve -o
 ```
+La aplicación estará disponible en http://localhost:4200
 
-## Building
+---
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Proyectos Relacionados
+Backend API (Spring Boot): [sistema-ventas-api](https://www.google.com/search?q=https://github.com/Bruce1302/sistema-ventas-api)
